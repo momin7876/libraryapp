@@ -1,0 +1,18 @@
+# Tells Prometheus to scrape /metrics from every LibraryApp Service every 15 s
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: libraryapp
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/part-of: libraryapp
+spec:
+  namespaceSelector:
+    matchNames: ["library"]
+  selector:
+    matchLabels:
+      app.kubernetes.io/part-of: libraryapp
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

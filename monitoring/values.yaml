@@ -1,0 +1,20 @@
+# Settings for the kube-prometheus-stack Helm chart (Prometheus + Grafana)
+alertmanager:
+  enabled: false            
+
+grafana:
+  adminPassword: "Momin@007"   
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard     # ConfigMaps with this label are loaded as dashboards
+
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 15s
+    retention: 2d
+    # pick up every ServiceMonitor, not only the ones created by this chart
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    resources:
+      requests: { cpu: 100m, memory: 400Mi }
