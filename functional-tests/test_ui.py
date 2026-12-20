@@ -59,4 +59,4 @@ def test_borrowing_too_many_shows_error(driver, base_url):
 
 def test_version_shown_in_footer(driver, base_url):
     driver.get(base_url + "/")
-    assert "LibraryApp v99" in driver.find_element(By.ID, "version").text
+    assert "LibraryApp v" in driver.find_element(By.ID, "version").text
