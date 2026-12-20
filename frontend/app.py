@@ -14,7 +14,7 @@ import requests
 from flask import Flask, jsonify, redirect, render_template, request, url_for
 from prometheus_flask_exporter import PrometheusMetrics
 
-APP_VERSION = os.getenv("APP_VERSION", "1.0")
+APP_VERSION = os.getenv("APP_VERSION", "2.0")
 CATALOG_URL = os.getenv("CATALOG_URL", "http://catalog-service:5001")
 BORROW_URL = os.getenv("BORROW_URL", "http://borrow-service:5002")
 TIMEOUT = float(os.getenv("HTTP_TIMEOUT", "5"))
